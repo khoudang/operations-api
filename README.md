@@ -12,7 +12,7 @@ An independent FastAPI portfolio project: register equipment, open maintenance w
 
 [docs/test-output.txt](docs/test-output.txt) contains the fresh execution transcript: 75 tests, zero failures/errors/skips; 91 actual HTTP requests, successful migrations, FK/unique rollback, bounds/pagination, API restart, database outage and actual PostgreSQL restart persistence. The 115 counted checks include setup and HTTP assertions; they are not 115 separate pytest cases.
 
-The server is stopped after verification. Full deployment acceptance still needs an authorized Docker build/start/Compose persisted-volume run, and a clean-package check; neither is claimed here. No runtime outside the workspace was installed.
+The server is stopped after verification. The allowlisted public snapshot was installed in a separate clean virtual environment from `uv.lock` and passed the same 75 PostgreSQL tests and 91 HTTP requests. Docker build/start/Compose persisted-volume acceptance and a new independent final review remain outstanding; publishing this scoped sample does not waive them. No runtime outside the workspace was installed.
 
 ## Quick start (uv + Python 3.12)
 
