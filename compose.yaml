@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16.8-alpine
+    environment:
+      POSTGRES_USER: operations
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a local demo database password}
+      POSTGRES_DB: operations
+    volumes:
+      - operations-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U operations -d operations"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://operations:${POSTGRES_PASSWORD:?Set a local demo database password}@db:5432/operations
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  operations-data:
